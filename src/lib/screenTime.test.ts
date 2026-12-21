@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateScreenTime, isBrowserProcess, parseBrowserTab } from './screenTime';
+import { aggregateScreenTime, isBrowserProcess, parseBrowserTab } from '../services/screenTimeService';
 import type { ScreenTimeEntry } from '../types/forest';
 
 describe('screenTime tracker helpers', () => {

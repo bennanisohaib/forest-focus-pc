@@ -251,7 +251,7 @@ export const ScreenTimeView: React.FC = () => {
       <div className="grid-3" style={{ alignItems: 'start' }}>
         {/* Pie Chart */}
         <div className="card" style={{ height: 300, display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>Time Quality</div>
+          <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>{st.timeQuality}</div>
           {pieData.length === 0 ? (
             <div style={{ flex: 1, display: 'grid', placeItems: 'center', fontSize: 13, color: 'var(--text-muted)', textAlign: 'center' }}>
               Keep working — tracked apps & browser tabs appear here automatically.
@@ -302,37 +302,39 @@ export const ScreenTimeView: React.FC = () => {
                 <Monitor size={16} color="#7db8f5" />
               )}
               {subTab === 'logs'
-                ? 'Activity Log (When • Where • What • Duration)'
+                ? st.logHeading
                 : subTab === 'apps'
-                  ? 'Time by Application'
+                  ? st.appsTab
                   : subTab === 'sites'
-                    ? 'Time by Website'
-                    : 'Exact Chrome / Browser Tabs'}
+                    ? st.sitesTab
+                    : subTab === 'rules'
+                      ? st.rulesTab
+                      : st.tabsTab}
             </div>
             {subTab === 'logs' ? (
               <button className="btn btn-secondary btn-sm" onClick={exportLogsCsv} disabled={filteredLogs.length === 0}>
-                <Download size={13} /> Export CSV
+                <Download size={13} aria-hidden="true" /> {cm.exportCsv}
               </button>
             ) : (
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Click badge to change category</span>
+              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{st.changeCategoryHint}</span>
             )}
           </div>
 
           {subTab === 'logs' && (
             <>
               <div style={{ position: 'relative' }}>
-                <Search size={14} style={{ position: 'absolute', left: 12, top: 11, color: 'var(--text-muted)' }} />
+                <Search size={14} style={{ position: 'absolute', insetInlineStart: 12, top: 11, color: 'var(--text-muted)' }} aria-hidden="true" />
                 <input
                   className="input"
-                  style={{ paddingLeft: 34, paddingTop: 7, paddingBottom: 7, fontSize: 13 }}
-                  placeholder="Filter logs by app, website, or exact task title..."
+                  style={{ paddingInlineStart: 34, paddingTop: 7, paddingBottom: 7, fontSize: 13 }}
+                  placeholder={st.filterPlaceholder}
                   value={logSearch}
                   onChange={(e) => setLogSearch(e.target.value)}
                 />
               </div>
               {filteredLogs.length === 0 ? (
                 <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
-                  Your chronological activity log will appear here automatically as you switch between apps and browser tabs.
+                  {st.emptyLogs}
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 380, overflowY: 'auto' }}>
@@ -346,12 +348,15 @@ export const ScreenTimeView: React.FC = () => {
                             {log.what}
                           </div>
                           <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 3 }}>
-                            <strong style={{ color: 'var(--forest-light)' }}>When:</strong> {log.date} {startStr} → {endStr}
+                            <strong style={{ color: 'var(--forest-light)' }}>{st.when}:</strong>{' '}
+                            <span dir="ltr">
+                              {log.date} {startStr} → {endStr}
+                            </span>
                             {'  •  '}
-                            <strong style={{ color: 'var(--gold)' }}>Where:</strong> {log.where}
+                            <strong style={{ color: 'var(--gold)' }}>{st.where}:</strong> {log.where}
                             {log.siteName ? ` (${log.siteName})` : ''}
                             {log.inFocusSession && (
-                              <span style={{ marginLeft: 8, color: '#69dbb2', fontWeight: 600 }}>🌱 In Focus</span>
+                              <span style={{ marginInlineStart: 8, color: '#69dbb2', fontWeight: 600 }}>{st.inFocus}</span>
                             )}
                           </div>
                         </div>

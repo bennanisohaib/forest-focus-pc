@@ -78,7 +78,6 @@ class OfflineAudioEngine {
       src.connect(filter);
       filter.connect(masterGain);
 
-      // Gentle occasional birdsong chirp
       const chirp = () => {
         if (!this.ctx || masterGain.gain.value < 0.02) return;
         const osc = this.ctx.createOscillator();
@@ -128,7 +127,7 @@ class OfflineAudioEngine {
           src.stop();
           src.disconnect();
         } catch {
-          // ignore
+          // Node may already be stopped.
         }
         masterGain.disconnect();
       },

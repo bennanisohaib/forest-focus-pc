@@ -45,55 +45,45 @@ interface ForestStore {
   setAmbientVolume: (id: 'rain' | 'forest' | 'cafe' | 'meadow', vol: number) => void;
   toggleTheme: () => void;
 
-  // Selections
   setSelectedSpecies: (id: string) => void;
   setSelectedLand: (id: string) => void;
   setSelectedTagId: (id: string) => void;
 
-  // Tags
   addTag: (name: string, color: string) => void;
   deleteTag: (id: string) => void;
 
-  // Shop
   buySpecies: (id: string) => boolean;
   buyLand: (id: string) => boolean;
   buySound: (id: string) => boolean;
 
-  // Sessions
   updateSessionNote: (id: string, note: string) => void;
   deleteSession: (id: string) => void;
 
-  // Allowlist & Time Guard
   addAllowlistApp: (processName: string) => void;
   removeAllowlistApp: (processName: string) => void;
   addTimeGuardRule: (rule: Omit<TimeGuardRule, 'id'>) => void;
   updateTimeGuardRule: (rule: TimeGuardRule) => void;
   deleteTimeGuardRule: (id: string) => void;
 
-  // Challenges & Achievements
   claimChallenge: (challengeId: string) => boolean;
   claimAchievement: (achievementId: string) => boolean;
   addMindfulMinutes: (minutes: number) => void;
 
-  // Screen Time & Rules
   recordScreenTimeTick: (tick: ScreenTimeTickEvent) => void;
   setCategoryOverride: (key: string, category: ScreenTimeCategory) => void;
   addCategoryRule: (rule: Omit<CategoryRule, 'id'>) => void;
   deleteCategoryRule: (id: string) => void;
   clearScreenTime: () => void;
 
-  // Habits
   addHabit: (habit: Omit<HabitItem, 'id' | 'completedDates'>) => void;
   toggleHabitToday: (id: string, dateKey: string) => void;
   deleteHabit: (id: string) => void;
 
-  // Tasks
   addTask: (task: Omit<FocusTask, 'id' | 'completedPomodoros' | 'done' | 'createdAt'>) => void;
   toggleTaskDone: (id: string) => void;
   deleteTask: (id: string) => void;
   startTaskFocus: (id: string) => void;
 
-  // Timer actions
   setTimerMode: (mode: TimerMode) => void;
   setTargetMinutes: (minutes: number) => void;
   setDeepFocus: (enabled: boolean) => void;
@@ -109,7 +99,6 @@ interface ForestStore {
   startBreak: () => void;
   skipBreak: () => void;
 
-  // Backup / Reset
   replaceData: (next: ForestData) => void;
   resetAllData: () => Promise<void>;
 }
@@ -669,7 +658,6 @@ export const useForestStore = create<ForestStore>((set, get) => ({
 
     const nextElapsed = timer.elapsedSeconds + 1;
 
-    // Handle Deep Focus grace period countdown
     let nextGrace = timer.graceRemainingSeconds;
     if (timer.distractedApp && nextGrace > 0) {
       nextGrace -= 1;

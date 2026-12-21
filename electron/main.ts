@@ -193,7 +193,9 @@ const env = loadEnv();
 logger.setLevel(env.FOREST_LOG_LEVEL);
 app.setAppUserModelId('com.forestfocus.pc.v3');
 // Separate userData folder prevents stuck legacy v1.0 portable processes from hijacking the single-instance lock.
-app.setPath('userData', path.join(app.getPath('appData'), 'forest-focus-pc'));
+if (!process.argv.some((a) => a.startsWith('--user-data-dir='))) {
+  app.setPath('userData', path.join(app.getPath('appData'), 'forest-focus-pc'));
+}
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
