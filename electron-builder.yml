@@ -1,0 +1,58 @@
+appId: com.forestfocus.pc.v3
+productName: Forest Focus PC
+copyright: Copyright (c) 2026 Forest Focus PC
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: build/icon.ico
+    to: icon.ico
+asar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: false
+forceCodeSigning: false
+nsis:
+  artifactName: "Forest-Setup-${version}.exe"
+  include: build/installer.nsh
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: "Forest Focus PC"
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  displayLanguageSelector: true
+  installerLanguages:
+    - en_US
+    - fr_FR
+    - ar_SA
+  multiLanguageInstaller: true
+  uninstallDisplayName: "Forest Focus PC ${version}"
+portable:
+  artifactName: "Forest-PC-Portable-${version}.exe"
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  artifactName: "Forest-Linux-${version}.${ext}"
+  maintainer: "Forest Focus PC"
