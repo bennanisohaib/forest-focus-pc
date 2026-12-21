@@ -1,0 +1,27 @@
+# Local internal audit & planning files (never commit)
+.local-audit/
+
+# Dependencies
+node_modules/
+
+# Build outputs & packaged binaries
+dist/
+dist-electron/
+release/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor local state
+.vscode/
+.idea/
